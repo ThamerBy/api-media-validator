@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.1 (Python 3.12.8 on win32)" generated="2026-01-08T17:42:02.215845" rpa="false" schemaversion="5">
+<suite id="s1" name="Api Tmdb" source="C:\Users\benyo\OneDrive\Bureau\api-media-validator\tests\api_tmdb.robot">
+<test id="s1-t1" name="Verifier Reponse API Film" line="12">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-01-08T17:42:02.730984" level="INFO">Creating Session using : alias=tmdb, url=https://api.themoviedb.org/3, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=True,                     debug=0 </msg>
+<arg>tmdb</arg>
+<arg>${BASE_URL}</arg>
+<arg>verify=True</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-01-08T17:42:02.730984" elapsed="0.001761"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-01-08T17:42:03.945656" level="INFO">GET Request : url=https://api.themoviedb.org/3/movie/550?api_key=f3cd1759d696ce61cf1500d820a9267c 
+ path_url=/3/movie/550?api_key=f3cd1759d696ce61cf1500d820a9267c 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2026-01-08T17:42:03.945656" level="INFO">GET Response : url=https://api.themoviedb.org/3/movie/550?api_key=f3cd1759d696ce61cf1500d820a9267c 
+ status=200, reason=OK 
+ headers={'Content-Type': 'application/json;charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Date': 'Thu, 08 Jan 2026 16:42:04 GMT', 'Content-Encoding': 'gzip', 'Server': 'openresty', 'Cache-Control': 'public, max-age=20730', 'x-memc': 'HIT', 'x-memc-key': '6c7a52dee8b7e2fa21ee30fa3f3638b7b624e2e442e0e46c5bbb9fc86393d167', 'x-memc-age': '4962', 'x-memc-expires': '20730', 'x-az': 'us-east-1c', 'x-task-id': '3b50978f6dd94ded9b0108196a6e97ac', 'ETag': 'W/"e25ada3add80cb0b20ab0a5b9d4eb314"', 'Vary': 'accept-encoding, Origin', 'X-Cache': 'Miss from cloudfront', 'Via': '1.1 20bac96d0c0df74d5e600294d22661e6.cloudfront.net (CloudFront)', 'X-Amz-Cf-Pop': 'BRU50-P1', 'Alt-Svc': 'h3=":443"; ma=86400', 'X-Amz-Cf-Id': 'nz9V6sYPRIYHoWFXH0JMN9XED5MrxVCJnR4-CykxppZav7np7mYGTw=='} 
+ body={"adult":false,"backdrop_path":"/5TiwfWEaPSwD20uwXjCTUqpQX70.jpg","belongs_to_collection":null,"budget":63000000,"genres":[{"id":18,"name":"Drama"},{"id":53,"name":"Thriller"}],"homepage":"http://www.foxmovies.com/movies/fight-club","id":550,"imdb_id":"tt0137523","origin_country":["US"],"original_language":"en","original_title":"Fight Club","overview":"A ticking-time-bomb insomniac and a slippery soap salesman channel primal male aggression into a shocking new form of therapy. Their concept catches on, with underground \"fight clubs\" forming in every town, until an eccentric gets in the way and ignites an out-of-control spiral toward oblivion.","popularity":22.8014,"poster_path":"/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg","production_companies":[{"id":711,"logo_path":"/tEiIH5QesdheJmDAqQwvtN60727.png","name":"Fox 2000 Pictures","origin_country":"US"},{"id":508,"logo_path":"/4sGWXoboEkWPphI6es6rTmqkCBh.png","name":"Regency Enterprises","origin_country":"US"},{"id":4700,"logo_path":"/A32wmjrs9Psf4zw0uaixF0GXfxq.png","name":"Linson Entertainment","origin_country":"US"},{"id":25,"logo_path":"/qZCc1lty5FzX30aOCVRBLzaVmcp.png","name":"20th Century Fox","origin_country":"US"},{"id":20555,"logo_path":"/hD8yEGUBlHOcfHYbujp71vD8gZp.png","name":"Taurus Film","origin_country":"DE"}],"production_countries":[{"iso_3166_1":"DE","name":"Germany"},{"iso_3166_1":"US","name":"United States of America"}],"release_date":"1999-10-15","revenue":100853753,"runtime":139,"spoken_languages":[{"english_name":"English","iso_639_1":"en","name":"English"}],"status":"Released","tagline":"Mischief. Mayhem. Soap.","title":"Fight Club","video":false,"vote_average":8.438,"vote_count":31207} 
+ </msg>
+<msg time="2026-01-08T17:42:03.945656" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>tmdb</arg>
+<arg>/movie/${MOVIE_ID}</arg>
+<arg>params=api_key=${API_KEY}</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-01-08T17:42:02.732745" elapsed="1.212911"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>200</arg>
+<arg>${response}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2026-01-08T17:42:03.951720" elapsed="0.000000"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-01-08T17:42:03.955354" level="INFO">${json} = {'adult': False, 'backdrop_path': '/5TiwfWEaPSwD20uwXjCTUqpQX70.jpg', 'belongs_to_collection': None, 'budget': 63000000, 'genres': [{'id': 18, 'name': 'Drama'}, {'id': 53, 'name': 'Thriller'}], 'homep...</msg>
+<var>${json}</var>
+<arg>${response.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-01-08T17:42:03.951720" elapsed="0.003634"/>
+</kw>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${json}</arg>
+<arg>original_title</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="PASS" start="2026-01-08T17:42:03.955354" elapsed="0.000000"/>
+</kw>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${json}</arg>
+<arg>overview</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="PASS" start="2026-01-08T17:42:03.955354" elapsed="0.000000"/>
+</kw>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<arg>${json}[original_title]</arg>
+<arg>Fight Club</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2026-01-08T17:42:03.955354" elapsed="0.000000"/>
+</kw>
+<doc>Vérifie le code 200 et la présence des clés JSON critiques.</doc>
+<tag>API</tag>
+<status status="PASS" start="2026-01-08T17:42:02.728966" elapsed="1.226388"/>
+</test>
+<test id="s1-t2" name="Verifier Performance API" line="28">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-01-08T17:42:03.955354" level="INFO">Creating Session using : alias=tmdb, url=https://api.themoviedb.org/3, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>tmdb</arg>
+<arg>${BASE_URL}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-01-08T17:42:03.955354" elapsed="0.000000"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-01-08T17:42:04.311343" level="INFO">GET Request : url=https://api.themoviedb.org/3/movie/550?api_key=f3cd1759d696ce61cf1500d820a9267c 
+ path_url=/3/movie/550?api_key=f3cd1759d696ce61cf1500d820a9267c 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2026-01-08T17:42:04.311343" level="INFO">GET Response : url=https://api.themoviedb.org/3/movie/550?api_key=f3cd1759d696ce61cf1500d820a9267c 
+ status=200, reason=OK 
+ headers={'Content-Type': 'application/json;charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Date': 'Thu, 08 Jan 2026 16:42:04 GMT', 'Content-Encoding': 'gzip', 'Server': 'openresty', 'Cache-Control': 'public, max-age=20730', 'x-memc': 'HIT', 'x-memc-key': '6c7a52dee8b7e2fa21ee30fa3f3638b7b624e2e442e0e46c5bbb9fc86393d167', 'x-memc-age': '4962', 'x-memc-expires': '20730', 'x-az': 'us-east-1c', 'x-task-id': '3b50978f6dd94ded9b0108196a6e97ac', 'ETag': 'W/"e25ada3add80cb0b20ab0a5b9d4eb314"', 'Vary': 'accept-encoding, Origin', 'X-Cache': 'Hit from cloudfront', 'Via': '1.1 17a21664bae55629408cf69f8db2b3de.cloudfront.net (CloudFront)', 'X-Amz-Cf-Pop': 'BRU50-P1', 'Alt-Svc': 'h3=":443"; ma=86400', 'X-Amz-Cf-Id': 'qw_ewBnkVcCtg2sG5N32_Ddl-tZlXJNwZwpMONpQtuh6JvJS8DPv9Q=='} 
+ body={"adult":false,"backdrop_path":"/5TiwfWEaPSwD20uwXjCTUqpQX70.jpg","belongs_to_collection":null,"budget":63000000,"genres":[{"id":18,"name":"Drama"},{"id":53,"name":"Thriller"}],"homepage":"http://www.foxmovies.com/movies/fight-club","id":550,"imdb_id":"tt0137523","origin_country":["US"],"original_language":"en","original_title":"Fight Club","overview":"A ticking-time-bomb insomniac and a slippery soap salesman channel primal male aggression into a shocking new form of therapy. Their concept catches on, with underground \"fight clubs\" forming in every town, until an eccentric gets in the way and ignites an out-of-control spiral toward oblivion.","popularity":22.8014,"poster_path":"/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg","production_companies":[{"id":711,"logo_path":"/tEiIH5QesdheJmDAqQwvtN60727.png","name":"Fox 2000 Pictures","origin_country":"US"},{"id":508,"logo_path":"/4sGWXoboEkWPphI6es6rTmqkCBh.png","name":"Regency Enterprises","origin_country":"US"},{"id":4700,"logo_path":"/A32wmjrs9Psf4zw0uaixF0GXfxq.png","name":"Linson Entertainment","origin_country":"US"},{"id":25,"logo_path":"/qZCc1lty5FzX30aOCVRBLzaVmcp.png","name":"20th Century Fox","origin_country":"US"},{"id":20555,"logo_path":"/hD8yEGUBlHOcfHYbujp71vD8gZp.png","name":"Taurus Film","origin_country":"DE"}],"production_countries":[{"iso_3166_1":"DE","name":"Germany"},{"iso_3166_1":"US","name":"United States of America"}],"release_date":"1999-10-15","revenue":100853753,"runtime":139,"spoken_languages":[{"english_name":"English","iso_639_1":"en","name":"English"}],"status":"Released","tagline":"Mischief. Mayhem. Soap.","title":"Fight Club","video":false,"vote_average":8.438,"vote_count":31207} 
+ </msg>
+<msg time="2026-01-08T17:42:04.311343" level="INFO">C:\Users\benyo\AppData\Local\Programs\Python\Python312\Lib\site-packages\urllib3\connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'api.themoviedb.org'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-01-08T17:42:04.312334" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>tmdb</arg>
+<arg>/movie/${MOVIE_ID}</arg>
+<arg>params=api_key=${API_KEY}</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-01-08T17:42:03.965648" elapsed="0.346686"/>
+</kw>
+<kw name="Should Be True" owner="BuiltIn">
+<arg>${response.elapsed.total_seconds()} &lt; 0.5</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" start="2026-01-08T17:42:04.313242" elapsed="0.001094"/>
+</kw>
+<doc>Le temps de réponse doit être inférieur à 500ms.</doc>
+<tag>Performance</tag>
+<status status="PASS" start="2026-01-08T17:42:03.955354" elapsed="0.358982"/>
+</test>
+<doc>Validation API pour les métadonnées de films.</doc>
+<status status="PASS" start="2026-01-08T17:42:02.217853" elapsed="2.098386"/>
+</suite>
+<statistics>
+<total>
+<stat pass="2" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="1" fail="0" skip="0">API</stat>
+<stat pass="1" fail="0" skip="0">Performance</stat>
+</tag>
+<suite>
+<stat name="Api Tmdb" id="s1" pass="2" fail="0" skip="0">Api Tmdb</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
